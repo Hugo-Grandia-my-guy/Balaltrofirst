@@ -91,7 +91,7 @@ public class PokerHandEvaluator
         // High Card
         return Result("High Card", 5, 1);
     }
-
+    //volgwoorden 
     private HandResult Result(string name, int chips, int mult)
     {
         return new HandResult

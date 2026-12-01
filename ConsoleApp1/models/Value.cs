@@ -14,3 +14,5 @@
     King = 13,
     Ace = 14
 }
+// de Value enum zorgt ervoor dat de kaarten in de juiste volgorde worden weergegeven,
+// en dat de juiste waarde wordt gebruikt bij het berekenen van de score van een hand.

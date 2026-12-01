@@ -31,7 +31,8 @@ class Game
 
         while (viewModel.Score < viewModel.TargetScore && viewModel.HandsLeft > 0)
         {
-            ShowStatus();
+            viewModel.Render();
+            viewModel.RetrieveData();
             ShowHand();
 
             Console.WriteLine();
@@ -133,16 +134,6 @@ class Game
         }
     }
 
-    private void ShowStatus()
-    {
-        Console.WriteLine();
-        Console.WriteLine("------------------------------");
-        Console.WriteLine($"Score: {viewModel.Score}/{viewModel.TargetScore}");
-        Console.WriteLine($"Handen over: {viewModel.HandsLeft}");
-        Console.WriteLine($"Discards over: {viewModel.DiscardsLeft}");
-        Console.WriteLine($"Kaarten in deck: {deck.Count}");
-        Console.WriteLine("------------------------------");
-    }
 
     private void ShowHand()
     {
