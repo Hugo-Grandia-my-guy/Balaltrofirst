@@ -24,103 +24,156 @@ class Game
 
     public void Start()
     {
-        DrawCards(HandSize);
+        int roundNumber = 1;
 
-        Console.WriteLine("=== MINI BALATRO ===");
-        Console.WriteLine($"Scoredoel: {viewModel.TargetScore}");
-
-        while (viewModel.Score < viewModel.TargetScore && viewModel.HandsLeft > 0)
+        while (true)
         {
-            viewModel.Render();
-            viewModel.RetrieveData();
-            ShowHand();
+            hand.Clear();
+            DrawCards(HandSize);
 
-            viewModel.HandleUserInput();
+            Console.WriteLine($"=== MINI BALATRO - RONDE {roundNumber} ===");
+            Console.WriteLine($"Scoredoel: {Round.TargetScore}");
 
-            Console.WriteLine();
-            Console.WriteLine("P = spelen, W = weggooien, Q = stoppen");
-            Console.Write("> ");
-
-            string choice = (Console.ReadLine() ?? "")
-                .Trim().ToUpperInvariant();
-
-            if (choice == "Q")
-                break;
-
-            if (choice != "P" && choice != "W")
+            // De huidige ronde spelen
+            while (round.Score < Round.TargetScore && round.HandsLeft > 0)
             {
-                Console.WriteLine("Ongeldige keuze.");
-                continue;
-            }
+                viewModel.RetrieveData();
+                viewModel.Render();
+                ShowHand();
 
-            List<int> selected = ReadSelection();
+                Console.WriteLine();
+                Console.WriteLine("P = spelen, W = weggooien, Q = stoppen");
+                Console.Write("> ");
 
-            if (selected.Count == 0)
-                continue;
+                string choice = (Console.ReadLine() ?? "")
+                    .Trim()
+                    .ToUpperInvariant();
 
-            if (choice == "W")
-            {
-                if (viewModel.DiscardsLeft <= 0)
+                if (choice == "Q")
+                    break;
+
+                if (choice != "P" && choice != "W")
                 {
-                    Console.WriteLine("Geen discards meer!");
+                    Console.WriteLine("Ongeldige keuze.");
+                    Console.ReadLine();
                     continue;
                 }
 
+                List<int> selected = ReadSelection();
+
+                if (selected.Count == 0)
+                    continue;
+
+                if (choice == "W")
+                {
+                    if (round.DiscardsLeft <= 0)
+                    {
+                        Console.WriteLine("Geen discards meer!");
+                        Console.ReadLine();
+                        continue;
+                    }
+
+                    RemoveSelectedCards(selected);
+                    DrawCards(selected.Count);
+
+                    round.DiscardsLeft--;
+
+                    viewModel.RetrieveData();
+
+                    Console.WriteLine("Kaarten vervangen.");
+                    Console.ReadLine();
+
+                    continue;
+                }
+
+                List<Card> played = selected
+                    .Select(i => hand[i])
+                    .ToList();
+
+                var result = evaluator.Evaluate(played);
+
+                int bonusMult = played
+                    .OfType<MultCard>()
+                    .Sum(c => c.BonusMult);
+
+                int glassMult = played
+                    .OfType<Glass>()
+                    .Aggregate(1, (current, card) => current * card.Times);
+
+                int cardChips = played.Sum(c => c.Chips);
+                int chips = result.BaseChips + cardChips;
+
+                int totalMult = (result.Mult + bonusMult) * glassMult;
+
+                int points = chips * totalMult;
+
+                round.Score += points;
+                round.HandsLeft--;
+
+                viewModel.RetrieveData();
+
+                Console.WriteLine();
+                Console.WriteLine($"Basis Mult: x{result.Mult}");
+                Console.WriteLine($"Bonus Mult: +{bonusMult}");
+                Console.WriteLine($"Totale Mult: x{totalMult}");
+                Console.WriteLine($"Punten verdiend: {points}");
+                Console.WriteLine($"Score: {round.Score}/{Round.TargetScore}");
+
                 RemoveSelectedCards(selected);
                 DrawCards(selected.Count);
-                round.DiscardsLeft--;
 
-                Console.WriteLine("Kaarten vervangen.");
+                Console.WriteLine();
+                Console.WriteLine("Druk op Enter om door te gaan.");
+                Console.ReadLine();
+            }
+
+            // Controle of je gewonnen hebt
+            if (round.Score >= Round.TargetScore)
+            {
+                Console.Clear();
+
+                Console.WriteLine("======================");
+                Console.WriteLine("     RONDE GEWONNEN!");
+                Console.WriteLine("======================");
+                Console.WriteLine($"Score: {round.Score}/{Round.TargetScore}");
+                Console.WriteLine();
+                Console.WriteLine("De volgende ronde begint!");
+                Console.WriteLine("Druk op Enter...");
+                Console.ReadLine();
+
+                // Nieuwe ronde starten
+                round.StartNewRound();
+
+                viewModel.RetrieveData();
+
+                hand.Clear();
+                DrawCards(HandSize);
+
+                roundNumber++;
+
+                // Ga automatisch verder naar de volgende ronde
                 continue;
             }
 
-            List<Card> played = selected
-                .Select(i => hand[i])
-                .ToList();
+            // Je hebt verloren of bent gestopt
+            Console.Clear();
 
-            var result = evaluator.Evaluate(played);
-            int bonusMult = played
-                .OfType<MultCard>()
-                .Sum(c => c.BonusMult);
+            if (round.HandsLeft <= 0)
+            {
+                Console.WriteLine("GAME OVER!");
+            }
+            else
+            {
+                Console.WriteLine("Spel gestopt.");
+            }
 
-            int glassMult = played
-                .OfType<Glass>()
-                .Aggregate(1, (current, card) => current * card.Times);
-
-            int cardChips = played.Sum(c => c.Chips);
-            int chips = result.BaseChips + cardChips;
-
-            int totalMult = (result.Mult + bonusMult) * glassMult;
-
-            int points = chips * totalMult;
-
-            round.Score += points;
-            round.HandsLeft--;
-
+            Console.WriteLine($"Eindscore: {round.Score}/{Round.TargetScore}");
             Console.WriteLine();
-            Console.WriteLine($"Basis Mult: x{result.Mult}");
-            Console.WriteLine($"Bonus Mult: +{bonusMult}");
-            Console.WriteLine($"Totale Mult: x{totalMult}");
-            Console.WriteLine($"Punten verdiend: {points}");
-
-            RemoveSelectedCards(selected);
-            DrawCards(selected.Count);
-
-            Console.WriteLine("Druk op Enter om door te gaan.");
+            Console.WriteLine("Druk op Enter om af te sluiten.");
             Console.ReadLine();
+
+            break;
         }
-
-        Console.WriteLine();
-
-        if (viewModel.Score >= viewModel.TargetScore)
-            Console.WriteLine("GEWONNEN!");
-        else if (viewModel.HandsLeft == 0)
-            Console.WriteLine("GAME OVER!");
-        else
-            Console.WriteLine("Spel gestopt.");
-
-        Console.WriteLine(
-            $"Eindscore: {viewModel.Score}/{viewModel.TargetScore}");
     }
 
     private void DrawCards(int amount)
@@ -256,4 +309,5 @@ class Game
         foreach (int index in selected.OrderByDescending(i => i))
             hand.RemoveAt(index);
     }
+
 }

@@ -40,8 +40,9 @@ public class RoundViewModel
     public void HandleUserInput()
     {
         Console.WriteLine();
-        Console.WriteLine("[P] Kaarten spelen");
-        Console.WriteLine("[D] Kaarten weggooien");
+        Console.WriteLine("[S] Selecteer kaart");
+        Console.WriteLine("[P] Speel hand");
+        Console.WriteLine("[D] Gooi kaarten weg");
         Console.WriteLine("[Q] Stoppen");
 
         Console.Write("Kies een actie: ");
@@ -49,21 +50,44 @@ public class RoundViewModel
 
         switch (input?.ToLower())
         {
+            case "s":
+                SelectCard();
+                break;
+
             case "p":
-                Console.WriteLine("Je hebt gekozen om kaarten te spelen.");
+                PlayHand();
                 break;
 
             case "d":
-                Console.WriteLine("Je hebt gekozen om kaarten weg te gooien.");
+                DiscardHand();
                 break;
 
             case "q":
-                Environment.Exit(0);
-                break;
+                return;
 
             default:
                 Console.WriteLine("Ongeldige keuze.");
                 break;
         }
+    }
+    public void SelectCard()
+    {
+        Console.WriteLine("Selecteer een kaart...");
+    }
+
+    public void PlayHand()
+    {
+        round.HandsLeft--;
+
+        // Hier komt straks je berekening van de score
+
+        RetrieveData();
+    }
+
+    public void DiscardHand()
+    {
+        round.DiscardsLeft--;
+
+        RetrieveData();
     }
 }
