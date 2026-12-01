@@ -35,6 +35,8 @@ class Game
             viewModel.RetrieveData();
             ShowHand();
 
+            viewModel.HandleUserInput();
+
             Console.WriteLine();
             Console.WriteLine("P = spelen, W = weggooien, Q = stoppen");
             Console.Write("> ");

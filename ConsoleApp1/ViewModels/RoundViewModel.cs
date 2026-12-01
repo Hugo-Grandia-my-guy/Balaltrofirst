@@ -7,7 +7,6 @@ public class RoundViewModel
 {
     private readonly Round round;
 
-    // ViewModel-properties
     public int Score { get; private set; }
     public int HandsLeft { get; private set; }
     public int DiscardsLeft { get; private set; }
@@ -16,11 +15,9 @@ public class RoundViewModel
     public RoundViewModel(Round round)
     {
         this.round = round;
-
         RetrieveData();
     }
 
-    // Gegevens ophalen uit het Model
     public void RetrieveData()
     {
         Score = round.Score;
@@ -29,20 +26,44 @@ public class RoundViewModel
         TargetScore = Round.TargetScore;
     }
 
-    // Console leegmaken en spelstatus printen
     public void Render()
     {
         Console.Clear();
 
-        Console.WriteLine("==============================");
-        Console.WriteLine("       MINI BALATRO");
-        Console.WriteLine("==============================");
-
-        Console.WriteLine($"Score:         {Score}/{TargetScore}");
-        Console.WriteLine($"Handen over:   {HandsLeft}");
+        Console.WriteLine("====== MINI BALATRO ======");
+        Console.WriteLine($"Score: {Score}/{TargetScore}");
+        Console.WriteLine($"Handen over: {HandsLeft}");
         Console.WriteLine($"Discards over: {DiscardsLeft}");
+        Console.WriteLine("==========================");
+    }
 
-        Console.WriteLine("==============================");
+    public void HandleUserInput()
+    {
+        Console.WriteLine();
+        Console.WriteLine("[P] Kaarten spelen");
+        Console.WriteLine("[D] Kaarten weggooien");
+        Console.WriteLine("[Q] Stoppen");
+
+        Console.Write("Kies een actie: ");
+        string? input = Console.ReadLine();
+
+        switch (input?.ToLower())
+        {
+            case "p":
+                Console.WriteLine("Je hebt gekozen om kaarten te spelen.");
+                break;
+
+            case "d":
+                Console.WriteLine("Je hebt gekozen om kaarten weg te gooien.");
+                break;
+
+            case "q":
+                Environment.Exit(0);
+                break;
+
+            default:
+                Console.WriteLine("Ongeldige keuze.");
+                break;
+        }
     }
 }
-
