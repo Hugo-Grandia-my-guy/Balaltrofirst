@@ -56,4 +56,27 @@ public class MultCardTests
         // Assert
         Assert.AreEqual(4, result);
     }
+    [TestMethod]
+    public void Constructor_ShouldSetBonusMult()
+    {
+        var card = new MultCard(Value.Two, Suit.Hearts, 4);
+
+        Assert.AreEqual(4, card.BonusMult);
+    }
+
+    [TestMethod]
+    public void Constructor_ShouldSetCorrectValue()
+    {
+        var card = new MultCard(Value.King, Suit.Spades, 3);
+
+        Assert.AreEqual(Value.King, card.Value);
+    }
+
+    [TestMethod]
+    public void Constructor_ShouldSetCorrectSuit()
+    {
+        var card = new MultCard(Value.Ace, Suit.Diamonds, 2);
+
+        Assert.AreEqual(Suit.Diamonds, card.Suit);
+    }
 }
