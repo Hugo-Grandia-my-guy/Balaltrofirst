@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConsoleApp1.models.PokerHands;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -12,11 +13,18 @@ public class HandResult
 public class PokerHandEvaluator
 {
     private readonly List<PokerHand> pokerHands = new()
-    {
-        new Flush(),
-        new Straight(),
-        new Pair()
-    };
+{
+    new RoyalFlush(),
+    new StraightFlush(),
+    new FourOfAKind(),
+    new FullHouse(),
+    new Flush(),
+    new Straight(),
+    new ThreeOfAKind(),
+    new TwoPair(),
+    new Pair(),
+    new HighCard()
+};
 
     public HandResult Evaluate(List<Card> cards)
     {
