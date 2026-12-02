@@ -7,7 +7,7 @@ namespace ConsoleApp1;
 
 class Game
 {
-    private readonly Deck deck = new();
+    private Deck deck = new();
     private readonly PokerHandEvaluator evaluator = new();
     private readonly List<Card> hand = new();
 
@@ -15,7 +15,7 @@ class Game
     private readonly RoundViewModel viewModel;
 
     private const int HandSize = 8;
-    private const int MaxCardsPlayed = 6;
+    private const int MaxCardsPlayed = 5;
 
     public Game()
     {
@@ -146,7 +146,13 @@ class Game
 
                 viewModel.RetrieveData();
 
+                // Nieuw deck maken
+                deck = new Deck();
+
+                // Oude hand leegmaken
                 hand.Clear();
+
+                // Nieuwe kaarten trekken
                 DrawCards(HandSize);
 
                 roundNumber++;
@@ -297,7 +303,7 @@ class Game
 
         if (selected.Count == 0 || selected.Count > MaxCardsPlayed)
         {
-            Console.WriteLine("Kies minimaal 1 en maximaal 5 kaarten.");
+            Console.WriteLine($"Kies minimaal 1 en maximaal {MaxCardsPlayed} kaarten.");
             return new List<int>();
         }
 
