@@ -90,4 +90,15 @@ public class RoundViewModel
 
         RetrieveData();
     }
+    public void Run()
+    {
+        while (round.Score < Round.TargetScore && round.HandsLeft > 0)
+        {
+            RetrieveData();
+
+            Render();
+
+            HandleUserInput();
+        }
+    }
 }
