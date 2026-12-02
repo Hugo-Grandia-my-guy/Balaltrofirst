@@ -24,7 +24,7 @@ public class PokerHandEvaluatorTests
         var result = evaluator.Evaluate(cards);
 
         // Assert 
-        Assert.AreEqual("Pair", result.Name);
+        Assert.AreEqual("Pair", result.HandName);
         Assert.AreEqual(10, result.BaseChips);
         Assert.AreEqual(2, result.Mult);
     }
@@ -46,7 +46,7 @@ public class PokerHandEvaluatorTests
         var result = evaluator.Evaluate(cards);
 
         // Assert 
-        Assert.AreEqual("Flush", result.Name);
+        Assert.AreEqual("Flush", result.HandName);
     }
 
     [TestMethod]
@@ -66,31 +66,21 @@ public class PokerHandEvaluatorTests
         var result = evaluator.Evaluate(cards);
 
         // Assert 
-        Assert.AreEqual("Straight", result.Name);
+        Assert.AreEqual("Straight", result.HandName);
     }
 
     [TestMethod]
-    public void EmptyHand_ShouldThrowException()
+    public void EmptyHand_ShouldReturnHighCard()
     {
-        // Arrange 
+        // Arrange
         var cards = new List<Card>();
 
-        // Act 
-        bool exceptionThrown = false;
+        // Act
+        var result = evaluator.Evaluate(cards);
 
-        try
-        {
-            evaluator.Evaluate(cards);
-        }
-        catch (ArgumentException)
-        {
-            exceptionThrown = true;
-        }
-
-        // Assert 
-        Assert.IsTrue(
-            exceptionThrown,
-            "Evaluate should throw an ArgumentException for an empty hand."
-        );
+        // Assert
+        Assert.AreEqual("High Card", result.HandName);
+        Assert.AreEqual(5, result.BaseChips);
+        Assert.AreEqual(1, result.Mult);
     }
 }

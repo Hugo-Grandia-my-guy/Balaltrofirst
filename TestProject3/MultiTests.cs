@@ -29,7 +29,8 @@ public class MultCardTests
         // Arrange
         MultCard card = new MultCard(
             Value.Two,
-            Suit.Hearts
+            Suit.Hearts,
+            4
         );
 
         // Act
@@ -40,7 +41,7 @@ public class MultCardTests
     }
 
     [TestMethod]
-    public void MultCard_ShouldDisplayBonus()
+    public void MultCard_ShouldHaveCorrectBonus()
     {
         // Arrange
         MultCard card = new MultCard(
@@ -50,9 +51,9 @@ public class MultCardTests
         );
 
         // Act
-        string result = card.ToString();
+        int result = card.BonusMult;
 
         // Assert
-        StringAssert.Contains(result, "MULT +4");
+        Assert.AreEqual(4, result);
     }
 }

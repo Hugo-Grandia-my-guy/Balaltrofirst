@@ -12,6 +12,8 @@ public class RoundViewModel
     public int DiscardsLeft { get; private set; }
     public int TargetScore { get; private set; }
 
+    public int RemainingCards { get; private set; }
+
     public RoundViewModel(Round round)
     {
         this.round = round;
@@ -24,6 +26,7 @@ public class RoundViewModel
         HandsLeft = round.HandsLeft;
         DiscardsLeft = round.DiscardsLeft;
         TargetScore = Round.TargetScore;
+        RemainingCards = round.RemainingCards;
     }
 
     public void Render()
@@ -34,6 +37,7 @@ public class RoundViewModel
         Console.WriteLine($"Score: {Score}/{TargetScore}");
         Console.WriteLine($"Handen over: {HandsLeft}");
         Console.WriteLine($"Discards over: {DiscardsLeft}");
+        Console.WriteLine($"Kaarten over in deck: {RemainingCards}");
         Console.WriteLine("==========================");
     }
 

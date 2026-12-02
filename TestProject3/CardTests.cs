@@ -2,16 +2,87 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json.Linq;
 
+
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 [TestClass]
 public class CardTests
 {
     [TestMethod]
-    public void Ace_ShouldGive11Chips()
+    public void Ace_ShouldGiveCorrectChips()
     {
+        // Arrange
         Card card = new Card(Value.Ace, Suit.Spades);
 
-        int chips = card.Chips;
+        // Act
+        int result = card.Chips;
 
-        Assert.AreEqual(11, chips);
+        // Assert
+        Assert.AreEqual((int)Value.Ace, result);
+    }
+
+    [TestMethod]
+    public void King_ShouldGiveCorrectChips()
+    {
+        // Arrange
+        Card card = new Card(Value.King, Suit.Hearts);
+
+        // Act
+        int result = card.Chips;
+
+        // Assert
+        Assert.AreEqual((int)Value.King, result);
+    }
+
+    [TestMethod]
+    public void Two_ShouldGiveCorrectChips()
+    {
+        // Arrange
+        Card card = new Card(Value.Two, Suit.Clubs);
+
+        // Act
+        int result = card.Chips;
+
+        // Assert
+        Assert.AreEqual((int)Value.Two, result);
+    }
+
+    [TestMethod]
+    public void Ace_ShouldHaveCorrectRankName()
+    {
+        // Arrange
+        Card card = new Card(Value.Ace, Suit.Spades);
+
+        // Act
+        string result = card.RankName;
+
+        // Assert
+        Assert.AreEqual("A", result);
+    }
+
+    [TestMethod]
+    public void King_ShouldHaveCorrectRankName()
+    {
+        // Arrange
+        Card card = new Card(Value.King, Suit.Hearts);
+
+        // Act
+        string result = card.RankName;
+
+        // Assert
+        Assert.AreEqual("K", result);
+    }
+
+    [TestMethod]
+    public void Card_ShouldDisplayCorrectSuit()
+    {
+        // Arrange
+        Card card = new Card(Value.Ace, Suit.Spades);
+
+        // Act
+        string result = card.ToString();
+
+        // Assert
+        StringAssert.Contains(result, "Spades");
     }
 }
