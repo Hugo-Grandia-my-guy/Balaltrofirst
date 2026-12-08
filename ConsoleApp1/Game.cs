@@ -1,24 +1,29 @@
-﻿using ConsoleApp1.models;
+﻿
+using ConsoleApp1.models;
 using ConsoleApp1.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 namespace ConsoleApp1;
 
 class Game
 {
-    private Deck deck = new();
+    private readonly Deck deck = new();
     private readonly PokerHandEvaluator evaluator = new();
     private readonly List<Card> hand = new();
 
-    private readonly Round round = new();
+    private readonly Round round;
     private readonly RoundViewModel viewModel;
 
     private const int HandSize = 8;
     private const int MaxCardsPlayed = 5;
 
+    private readonly List<Card> usedCards = new();
+
     public Game()
     {
+        round = new Round(deck);
         viewModel = new RoundViewModel(round);
     }
 
@@ -64,6 +69,7 @@ class Game
                 if (selected.Count == 0)
                     continue;
 
+                // KAARTEN WEGGOOIEN
                 if (choice == "W")
                 {
                     if (round.DiscardsLeft <= 0)
@@ -72,6 +78,13 @@ class Game
                         Console.ReadLine();
                         continue;
                     }
+
+                    List<Card> discarded = selected
+                        .Select(i => hand[i])
+                        .ToList();
+
+                    // Bewaar weggegooide kaarten
+                    usedCards.AddRange(discarded);
 
                     RemoveSelectedCards(selected);
                     DrawCards(selected.Count);
@@ -86,9 +99,13 @@ class Game
                     continue;
                 }
 
+                // KAARTEN SPELEN
                 List<Card> played = selected
                     .Select(i => hand[i])
                     .ToList();
+
+                // Bewaar gespeelde kaarten
+                usedCards.AddRange(played);
 
                 var result = evaluator.Evaluate(played);
 
@@ -127,7 +144,19 @@ class Game
                 Console.ReadLine();
             }
 
-            // Controle of je gewonnen hebt
+            // CONTROLEREN OF DE RONDE ECHT AFGELOPEN IS
+            bool roundFinished =
+                round.Score >= Round.TargetScore ||
+                round.HandsLeft <= 0;
+
+            if (roundFinished)
+            {
+                // Verwijder gebruikte kaarten definitief
+                deck.EndRound(usedCards);
+                usedCards.Clear();
+            }
+
+            // CONTROLEREN OF JE GEWONNEN HEBT
             if (round.Score >= Round.TargetScore)
             {
                 Console.Clear();
@@ -146,22 +175,18 @@ class Game
 
                 viewModel.RetrieveData();
 
-                // Nieuw deck maken
-                deck = new Deck();
-
                 // Oude hand leegmaken
                 hand.Clear();
 
-                // Nieuwe kaarten trekken
+                // Nieuwe kaarten trekken uit hetzelfde deck
                 DrawCards(HandSize);
 
                 roundNumber++;
 
-                // Ga automatisch verder naar de volgende ronde
                 continue;
             }
 
-            // Je hebt verloren of bent gestopt
+            // JE HEBT VERLOREN OF BENT GESTOPT
             Console.Clear();
 
             if (round.HandsLeft <= 0)
@@ -194,7 +219,6 @@ class Game
             hand.Add(card);
         }
     }
-
 
     private void ShowHand()
     {
@@ -230,6 +254,7 @@ class Game
 
         Console.ResetColor();
     }
+
     private string[] RenderCard(Card card, int number)
     {
         string suit = card.Suit switch
@@ -251,15 +276,16 @@ class Game
 
         return new string[]
         {
-        "+-----------+",
-        $"|{Center($"#{number}", 11)}|",
-        "|           |",
-        $"|{Center(card.RankName, 11)}|",
-        $"|{Center(suit, 11)}|",
-        $"|{Center(special, 11)}|",
-        "+-----------+"
+            "+-----------+",
+            $"|{Center($"#{number}", 11)}|",
+            "|           |",
+            $"|{Center(card.RankName, 11)}|",
+            $"|{Center(suit, 11)}|",
+            $"|{Center(special, 11)}|",
+            "+-----------+"
         };
     }
+
     private string Center(string text, int width)
     {
         if (text.Length > width)
@@ -270,10 +296,12 @@ class Game
         return text.PadLeft(text.Length + left)
                    .PadRight(width);
     }
+
     private List<int> ReadSelection()
     {
         Console.WriteLine(
             $"Kies 1 tot {Math.Min(MaxCardsPlayed, hand.Count)} kaarten, gescheiden door spaties.");
+
         Console.Write("Kaarten: ");
 
         string input = Console.ReadLine() ?? "";
@@ -313,7 +341,8 @@ class Game
     private void RemoveSelectedCards(List<int> selected)
     {
         foreach (int index in selected.OrderByDescending(i => i))
+        {
             hand.RemoveAt(index);
+        }
     }
-
 }

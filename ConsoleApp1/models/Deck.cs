@@ -1,12 +1,15 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 public class Deck
 {
-    private List<Card> cards = new List<Card>();
-    private Random random = new Random();
+    private List<Card> cards = new();
+    private List<Card> drawnCards = new();
+    private Random random = new();
 
-    public int Count => cards.Count;
+    public int Count => cards.Count - drawnCards.Count;
 
     public Deck()
     {
@@ -54,14 +57,30 @@ public class Deck
         }
     }
 
-    public Card Draw()
+    public Card? Draw()
     {
-        if (cards.Count == 0)
+        Card? card = cards.FirstOrDefault(
+            c => !drawnCards.Contains(c));
+
+        if (card == null)
             return null;
 
-        Card card = cards[0];
-        cards.RemoveAt(0);
+        drawnCards.Add(card);
 
         return card;
+    }
+
+    public void EndRound(List<Card> usedCards)
+    {
+        foreach (Card card in usedCards)
+        {
+            cards.Remove(card);
+        }
+
+        // Reset de tijdelijke getrokken kaarten
+        drawnCards.Clear();
+
+        // Schud de overgebleven kaarten
+        Shuffle();
     }
 }

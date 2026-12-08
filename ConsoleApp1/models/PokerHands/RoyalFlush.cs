@@ -1,6 +1,4 @@
-﻿using ConsoleApp1.models.PokerHands;
-
-public class RoyalFlush : PokerHand
+﻿public class RoyalFlush : PokerHand
 {
     public RoyalFlush()
     {
