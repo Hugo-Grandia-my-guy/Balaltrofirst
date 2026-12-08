@@ -4,91 +4,70 @@ using Newtonsoft.Json.Linq;
 
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-
 [TestClass]
 public class CardTests
 {
+    #region Card Chips Tests
+
     [TestMethod]
     public void Ace_ShouldGiveCorrectChips()
     {
-        // Arrange
         Card card = new Card(Value.Ace, Suit.Spades);
 
-        // Act
         int result = card.Chips;
 
-        // Assert
         Assert.AreEqual((int)Value.Ace, result);
     }
 
     [TestMethod]
     public void King_ShouldGiveCorrectChips()
     {
-        // Arrange
         Card card = new Card(Value.King, Suit.Hearts);
 
-        // Act
         int result = card.Chips;
 
-        // Assert
         Assert.AreEqual((int)Value.King, result);
     }
 
     [TestMethod]
     public void Two_ShouldGiveCorrectChips()
     {
-        // Arrange
         Card card = new Card(Value.Two, Suit.Clubs);
 
-        // Act
         int result = card.Chips;
 
-        // Assert
         Assert.AreEqual((int)Value.Two, result);
     }
+
+    #endregion
+
+    #region Card Rank Name Tests
 
     [TestMethod]
     public void Ace_ShouldHaveCorrectRankName()
     {
-        // Arrange
         Card card = new Card(Value.Ace, Suit.Spades);
 
-        // Act
         string result = card.RankName;
 
-        // Assert
         Assert.AreEqual("A", result);
     }
 
     [TestMethod]
     public void King_ShouldHaveCorrectRankName()
     {
-        // Arrange
         Card card = new Card(Value.King, Suit.Hearts);
 
-        // Act
         string result = card.RankName;
 
-        // Assert
         Assert.AreEqual("K", result);
     }
 
     [TestMethod]
-    public void Card_ShouldDisplayCorrectSuit()
-    {
-        // Arrange
-        Card card = new Card(Value.Ace, Suit.Spades);
-
-        // Act
-        string result = card.ToString();
-
-        // Assert
-        StringAssert.Contains(result, "Spades");
-    }
-    [TestMethod]
     public void Jack_ShouldHaveRankNameJ()
     {
         var card = new Card(Value.Jack, Suit.Hearts);
+
         Assert.AreEqual("J", card.RankName);
     }
 
@@ -96,6 +75,7 @@ public class CardTests
     public void Queen_ShouldHaveRankNameQ()
     {
         var card = new Card(Value.Queen, Suit.Spades);
+
         Assert.AreEqual("Q", card.RankName);
     }
 
@@ -103,6 +83,7 @@ public class CardTests
     public void King_ShouldHaveRankNameK()
     {
         var card = new Card(Value.King, Suit.Clubs);
+
         Assert.AreEqual("K", card.RankName);
     }
 
@@ -110,7 +91,22 @@ public class CardTests
     public void Ace_ShouldHaveRankNameA()
     {
         var card = new Card(Value.Ace, Suit.Diamonds);
+
         Assert.AreEqual("A", card.RankName);
+    }
+
+    #endregion
+
+    #region Card ToString Tests
+
+    [TestMethod]
+    public void Card_ShouldDisplayCorrectSuit()
+    {
+        Card card = new Card(Value.Ace, Suit.Spades);
+
+        string result = card.ToString();
+
+        StringAssert.Contains(result, "Spades");
     }
 
     [TestMethod]
@@ -120,4 +116,6 @@ public class CardTests
 
         Assert.AreEqual("A of Spades", card.ToString());
     }
+
+    #endregion
 }

@@ -32,6 +32,7 @@ public class DeckTests
         Assert.AreEqual(51, deck.Count);
     }
 
+    #region DrawCard 
     [TestMethod]
     public void DrawCard_ShouldNotBeNull()
     {
@@ -44,6 +45,7 @@ public class DeckTests
         // Assert
         Assert.IsNotNull(card);
     }
+#endregion
 
     [TestMethod]
     public void EmptyDeck_ShouldReturnNull()

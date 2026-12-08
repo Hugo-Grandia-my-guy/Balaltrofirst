@@ -219,7 +219,7 @@ class Game
             hand.Add(card);
         }
     }
-
+    #region showhand_and_color
     private void ShowHand()
     {
         Console.WriteLine();
@@ -254,7 +254,10 @@ class Game
 
         Console.ResetColor();
     }
+    #endregion
 
+
+    #region CardVisualization
     private string[] RenderCard(Card card, int number)
     {
         string suit = card.Suit switch
@@ -285,7 +288,10 @@ class Game
             "+-----------+"
         };
     }
+    #endregion
 
+
+    #region Center_visual
     private string Center(string text, int width)
     {
         if (text.Length > width)
@@ -296,7 +302,10 @@ class Game
         return text.PadLeft(text.Length + left)
                    .PadRight(width);
     }
+    #endregion
 
+
+    #region SelectionCard
     private List<int> ReadSelection()
     {
         Console.WriteLine(
@@ -345,4 +354,5 @@ class Game
             hand.RemoveAt(index);
         }
     }
+    #endregion
 }
