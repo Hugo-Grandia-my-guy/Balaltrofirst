@@ -86,7 +86,7 @@ class Game
                         .ToList();
 
                     // Bewaar weggegooide kaarten
-                    usedCards.AddRange(discarded);
+                  
 
                     RemoveSelectedCards(selected);
                     DrawCards(selected.Count);
@@ -107,7 +107,7 @@ class Game
                     .ToList();
 
                 // Bewaar gespeelde kaarten
-                usedCards.AddRange(played);
+                
 
                 var result = evaluator.Evaluate(played);
 
@@ -158,6 +158,7 @@ class Game
                 usedCards.Clear();
             }
 
+           
             // CONTROLEREN OF JE GEWONNEN HEBT
             if (round.Score >= Round.TargetScore)
             {
@@ -176,12 +177,6 @@ class Game
                 round.StartNewRound();
 
                 viewModel.RetrieveData();
-
-                // Oude hand leegmaken
-                hand.Clear();
-
-                // Nieuwe kaarten trekken uit hetzelfde deck
-                DrawCards(HandSize);
 
                 roundNumber++;
 

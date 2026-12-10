@@ -65,15 +65,24 @@ public class Deck
 
     public void EndRound(List<Card> usedCards)
     {
-        foreach (Card card in usedCards)
-        {
-            cards.Remove(card);
-        }
-
-        // Reset de tijdelijke getrokken kaarten
+        // Maak de getrokken kaarten weer beschikbaar
         drawnCards.Clear();
 
-        // Schud de overgebleven kaarten
+        // Schud het deck opnieuw
         Shuffle();
+    }
+    public void ResetDeck()
+    {
+        drawnCards.Clear();
+        CreateDeck();
+        Shuffle();
+    }
+    public void ReturnToDeck(Card card)
+    {
+        if (drawnCards.Contains(card))
+        {
+            drawnCards.Remove(card);
+            Shuffle();
+        }
     }
 }

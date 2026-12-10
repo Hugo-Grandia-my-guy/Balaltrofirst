@@ -22,5 +22,7 @@ public class Round
         Score = 0;
         HandsLeft = 5;
         DiscardsLeft = 3;
+
+        deck.ResetDeck();
     }
 }

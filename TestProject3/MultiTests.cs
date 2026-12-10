@@ -10,7 +10,7 @@ public class MultCardTests
     public void MultCard_ShouldHaveBonusMult4()
     {
         // Arrange
-        MultCard card = new MultCard(
+        MultiCard card = new MultiCard(
             Value.Two,
             Suit.Hearts,
             4
@@ -27,7 +27,7 @@ public class MultCardTests
     public void MultCard_DefaultBonus_ShouldBe4()
     {
         // Arrange
-        MultCard card = new MultCard(
+        MultiCard card = new MultiCard(
             Value.Two,
             Suit.Hearts,
             4
@@ -44,7 +44,7 @@ public class MultCardTests
     public void MultCard_ShouldHaveCorrectBonus()
     {
         // Arrange
-        MultCard card = new MultCard(
+        MultiCard card = new MultiCard(
             Value.Two,
             Suit.Hearts,
             4
@@ -59,7 +59,7 @@ public class MultCardTests
     [TestMethod]
     public void Constructor_ShouldSetBonusMult()
     {
-        var card = new MultCard(Value.Two, Suit.Hearts, 4);
+        var card = new MultiCard(Value.Two, Suit.Hearts, 4);
 
         Assert.AreEqual(4, card.BonusMult);
     }
@@ -67,7 +67,7 @@ public class MultCardTests
     [TestMethod]
     public void Constructor_ShouldSetCorrectValue()
     {
-        var card = new MultCard(Value.King, Suit.Spades, 3);
+        var card = new MultiCard(Value.King, Suit.Spades, 3);
 
         Assert.AreEqual(Value.King, card.Value);
     }
@@ -75,7 +75,7 @@ public class MultCardTests
     [TestMethod]
     public void Constructor_ShouldSetCorrectSuit()
     {
-        var card = new MultCard(Value.Ace, Suit.Diamonds, 2);
+        var card = new MultiCard(Value.Ace, Suit.Diamonds, 2);
 
         Assert.AreEqual(Suit.Diamonds, card.Suit);
     }
