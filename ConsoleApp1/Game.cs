@@ -1,15 +1,13 @@
 ﻿
 using ConsoleApp1.models;
+using ConsoleApp1.models.Specialcards;
 using ConsoleApp1.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace ConsoleApp1;
 
 class Game
 {
-    private readonly Deck deck = new();
+    private readonly Deck deck;
     private readonly PokerHandEvaluator evaluator = new();
     private readonly List<Card> hand = new();
 
@@ -23,6 +21,10 @@ class Game
 
     public Game()
     {
+        CardFactory factory = new CardFactory();
+
+        deck = new Deck(factory);
+
         round = new Round(deck);
         viewModel = new RoundViewModel(round);
     }
@@ -110,7 +112,7 @@ class Game
                 var result = evaluator.Evaluate(played);
 
                 int bonusMult = played
-                    .OfType<MultCard>()
+                    .OfType<MultiCard>()
                     .Sum(c => c.BonusMult);
 
                 int glassMult = played
@@ -272,7 +274,7 @@ class Game
         string special = card switch
         {
             BonusCard => "BONUS +10",
-            MultCard m => $"MULT +{m.BonusMult}",
+            MultiCard m => $"MULT +{m.BonusMult}",
             Glass g => $"GLASS x{g.Times}",
             _ => ""
         };

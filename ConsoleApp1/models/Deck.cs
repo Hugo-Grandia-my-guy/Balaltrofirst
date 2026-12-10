@@ -9,16 +9,20 @@ public class Deck
     private readonly List<Card> cards = new();
     private readonly List<Card> drawnCards = new();
     private readonly Random random = new();
-   
-    private CardFactory factory;
+
+    private readonly CardFactory factory;
 
     public int Count => cards.Count - drawnCards.Count;
 
     public Deck(CardFactory factory)
     {
-        factory = new CardFactory();
+        this.factory = factory;
         CreateDeck();
         Shuffle();
+    }
+
+    public Deck() : this(new CardFactory())
+    {
     }
 
     private void CreateDeck()

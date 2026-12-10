@@ -1,5 +1,6 @@
-﻿
-using static System.Net.Mime.MediaTypeNames;
+﻿using ConsoleApp1.models.Specialcards;
+
+namespace ConsoleApp1.models;
 
 public class CardFactory
 {

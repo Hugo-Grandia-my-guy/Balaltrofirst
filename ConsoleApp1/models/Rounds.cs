@@ -1,5 +1,4 @@
-﻿
-namespace ConsoleApp1.models;
+﻿namespace ConsoleApp1.models;
 
 public class Round
 {
@@ -13,12 +12,6 @@ public class Round
 
     public int RemainingCards => deck.Count;
 
-    // Constructor voor tests en andere situaties
-    public Round() : this(new Deck())
-    {
-    }
-
-    // Constructor waarbij Game het bestaande deck doorgeeft
     public Round(Deck deck)
     {
         this.deck = deck;
