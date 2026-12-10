@@ -1,9 +1,13 @@
-﻿public class RoyalFlush : PokerHand
+﻿using ConsoleApp1.models;
+using System.Collections.Generic;
+using System.Linq;
+
+public class RoyalFlush : PokerHand
 {
     public RoyalFlush()
     {
         HandName = "Royal Flush";
-        BaseChips = 50;
+        BaseChips = 100;
         Mult = 8;
     }
 
@@ -12,15 +16,11 @@
         if (cards == null || cards.Count != 5)
             return false;
 
-        if (!new StraightFlush().IsMatch(cards))
-            return false;
-
-        var ranks = cards
+        bool isRoyal = cards
             .Select(c => (int)c.Value)
-            .Distinct()
-            .OrderBy(x => x)
-            .ToList();
+            .OrderBy(v => v)
+            .SequenceEqual(new[] { 10, 11, 12, 13, 14 });
 
-        return ranks.Contains(10) && ranks.Contains(14);
+        return isRoyal && SuitHelper.IsFlush(cards);
     }
 }

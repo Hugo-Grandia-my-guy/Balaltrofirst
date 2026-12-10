@@ -1,4 +1,7 @@
-﻿public class Flush : PokerHand
+﻿using ConsoleApp1.models;
+using System.Collections.Generic;
+
+public class Flush : PokerHand
 {
     public Flush()
     {
@@ -12,8 +15,6 @@
         if (cards == null || cards.Count != 5)
             return false;
 
-        return cards
-            .GroupBy(c => c.Suit)
-            .Any(g => g.Count() == cards.Count);
+        return SuitHelper.IsFlush(cards);
     }
 }

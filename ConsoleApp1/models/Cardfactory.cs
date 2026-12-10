@@ -19,6 +19,9 @@ public class CardFactory
         if (chance < 18)
             return new Glass(value, suit, 2);
 
+        if (chance < 23)
+            return new WildCard(value, suit);
+
         return new Card(value, suit);
     }
 }

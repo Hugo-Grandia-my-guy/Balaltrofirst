@@ -276,6 +276,7 @@ class Game
             BonusCard => "BONUS +10",
             MultiCard m => $"MULT +{m.BonusMult}",
             Glass g => $"GLASS x{g.Times}",
+            WildCard => "WILD",
             _ => ""
         };
 
