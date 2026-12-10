@@ -3,12 +3,15 @@
     public RoyalFlush()
     {
         HandName = "Royal Flush";
-        
+        BaseChips = 50;
         Mult = 8;
     }
 
     public override bool IsMatch(List<Card> cards)
     {
+        if (cards == null || cards.Count != 5)
+            return false;
+
         if (!new StraightFlush().IsMatch(cards))
             return false;
 
