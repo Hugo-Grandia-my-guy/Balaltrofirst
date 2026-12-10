@@ -1,10 +1,17 @@
-﻿public class Glass : Card
-{
-    public int Times { get; set; }
+﻿namespace ConsoleApp1.models;
 
-    public Glass(Value value, Suit suit, int times)
-        : base(value, suit)
+public class Glass : Card
+{
+    public int Times { get; }
+
+    public Glass(Value rank, Suit suit, int times = 2)
+        : base(rank, suit)
     {
         Times = times;
+    }
+
+    public override string ToString()
+    {
+        return $"{base.ToString()} [GLASS *{Times}]";
     }
 }

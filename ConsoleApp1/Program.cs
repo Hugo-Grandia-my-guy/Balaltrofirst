@@ -1,15 +1,19 @@
 ﻿using ConsoleApp1;
-using System;
-using System.Text;
+
 
 class Program
 {
     static void Main()
     {
-        Console.OutputEncoding = Encoding.UTF8;
+        Console.OutputEncoding =
+            System.Text.Encoding.UTF8;
 
-        Game game = new Game();
-        game.Start();
+        Round round = new Round();
+
+        RoundViewModel viewModel =
+            new RoundViewModel(round);
+
+        viewModel.RetrieveData();
+        viewModel.Render();
     }
-
 }

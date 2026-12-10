@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Collections.Generic;
 using System;
+using ConsoleApp1.models;
 using ConsoleApp1;
 [TestClass]
 public class PokerHandEvaluatorTests
@@ -24,7 +25,7 @@ public class PokerHandEvaluatorTests
         var result = evaluator.Evaluate(cards);
 
         // Assert 
-        Assert.AreEqual("Pair", result.HandName);
+        Assert.AreEqual("Pair", result.Name);
         Assert.AreEqual(10, result.BaseChips);
         Assert.AreEqual(2, result.Mult);
     }
@@ -46,7 +47,7 @@ public class PokerHandEvaluatorTests
         var result = evaluator.Evaluate(cards);
 
         // Assert 
-        Assert.AreEqual("Flush", result.HandName);
+        Assert.AreEqual("Flush", result.Name);
     }
 
     [TestMethod]
@@ -66,21 +67,31 @@ public class PokerHandEvaluatorTests
         var result = evaluator.Evaluate(cards);
 
         // Assert 
-        Assert.AreEqual("Straight", result.HandName);
+        Assert.AreEqual("Straight", result.Name);
     }
 
     [TestMethod]
-    public void EmptyHand_ShouldReturnHighCard()
+    public void EmptyHand_ShouldThrowException()
     {
-        // Arrange
+        // Arrange 
         var cards = new List<Card>();
 
-        // Act
-        var result = evaluator.Evaluate(cards);
+        // Act 
+        bool exceptionThrown = false;
 
-        // Assert
-        Assert.AreEqual("High Card", result.HandName);
-        Assert.AreEqual(5, result.BaseChips);
-        Assert.AreEqual(1, result.Mult);
+        try
+        {
+            evaluator.Evaluate(cards);
+        }
+        catch (ArgumentException)
+        {
+            exceptionThrown = true;
+        }
+
+        // Assert 
+        Assert.IsTrue(
+            exceptionThrown,
+            "Evaluate should throw an ArgumentException for an empty hand."
+        );
     }
 }

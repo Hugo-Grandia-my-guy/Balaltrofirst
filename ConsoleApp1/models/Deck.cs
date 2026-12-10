@@ -1,15 +1,16 @@
-﻿
+﻿namespace ConsoleApp1.models;
+
+using ConsoleApp1;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 public class Deck
 {
-    private List<Card> cards = new();
-    private List<Card> drawnCards = new();
-    private Random random = new();
 
-    public int Count => cards.Count - drawnCards.Count;
+    private readonly List<Card> cards = new();
+    private readonly Random rng = new();
+
+    public int Count => cards.Count;
 
     public Deck()
     {
@@ -17,25 +18,34 @@ public class Deck
         Shuffle();
     }
 
+
     private void CreateDeck()
     {
-        cards.Clear();
-
-        foreach (Suit suit in Enum.GetValues(typeof(Suit)))
+        Suit[] suits =
         {
-            foreach (Value value in Enum.GetValues(typeof(Value)))
+        Suit.Spades,
+        Suit.Hearts,
+        Suit.Diamonds,
+        Suit.Clubs
+    };
+
+        foreach (Suit suit in suits)
+        {
+            for (int rank = 2; rank <= 14; rank++)
             {
+                Value value = (Value)rank;
+
                 if (value == Value.Seven)
                 {
                     cards.Add(new BonusCard(value, suit));
                 }
                 else if (value == Value.Two)
                 {
-                    cards.Add(new MultCard(value, suit, 2));
+                    cards.Add(new MultCard(value, suit, 4));
                 }
                 else if (value == Value.Four && suit == Suit.Spades)
                 {
-                    cards.Add(new Glass(value, suit, 2));
+                    cards.Add(new Glass(value, suit));
                 }
                 else
                 {
@@ -44,43 +54,23 @@ public class Deck
             }
         }
     }
-
     public void Shuffle()
     {
         for (int i = cards.Count - 1; i > 0; i--)
         {
-            int j = random.Next(i + 1);
-
-            Card temp = cards[i];
-            cards[i] = cards[j];
-            cards[j] = temp;
+            int j = rng.Next(i + 1);
+            (cards[i], cards[j]) = (cards[j], cards[i]);
         }
     }
 
     public Card? Draw()
     {
-        Card? card = cards.FirstOrDefault(
-            c => !drawnCards.Contains(c));
-
-        if (card == null)
+        if (cards.Count == 0)
             return null;
 
-        drawnCards.Add(card);
+        Card card = cards[0];
+        cards.RemoveAt(0);
 
         return card;
-    }
-
-    public void EndRound(List<Card> usedCards)
-    {
-        foreach (Card card in usedCards)
-        {
-            cards.Remove(card);
-        }
-
-        // Reset de tijdelijke getrokken kaarten
-        drawnCards.Clear();
-
-        // Schud de overgebleven kaarten
-        Shuffle();
     }
 }

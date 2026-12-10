@@ -1,8 +1,18 @@
-﻿public class BonusCard : Card
+﻿using ConsoleApp1.models;
+
+namespace ConsoleApp1;
+
+public class BonusCard : Card
 {
-    public BonusCard(Value value, Suit suit)
-        : base(value, suit)
+    public BonusCard(Value rank, Suit suit)
+        : base(rank, suit)
     {
-        Chips += 10;
+    }
+
+    public override int Chips => base.Chips + 7;
+
+    public override string ToString()
+    {
+        return $"{base.ToString()} [BONUS +7]";
     }
 }

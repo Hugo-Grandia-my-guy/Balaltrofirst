@@ -1,34 +1,39 @@
-﻿public class Card
+﻿namespace ConsoleApp1.models;
+
+public class Card
 {
-    public Value Value { get; set; }
-    public Suit Suit { get; set; }
+    public Value Rank { get; }
+    public Suit Suit { get; }
 
-    public int Chips { get; set; }
-
-    public Card(Value value, Suit suit)
+    public Card(Value rank, Suit suit)
     {
-        Value = value;
+        Rank = rank;
         Suit = suit;
-        Chips = (int)value;
     }
 
-    public string RankName
+    public virtual int Chips =>
+        Rank == Value.Ace ? 11 : Math.Min((int)Rank, 10);
+
+    public string RankName => Rank switch
     {
-        get
-        {
-            return Value switch
-            {
-                Value.Jack => "J",
-                Value.Queen => "Q",
-                Value.King => "K",
-                Value.Ace => "A",
-                _ => ((int)Value).ToString()
-            };
-        }
-    }
+        Value.Jack => "J",
+        Value.Queen => "Q",
+        Value.King => "K",
+        Value.Ace => "A",
+        _ => ((int)Rank).ToString()
+    };
 
     public override string ToString()
     {
-        return $"{RankName} of {Suit}";
+        string suitSymbol = Suit switch
+        {
+            Suit.Spades => "♠",
+            Suit.Hearts => "♥",
+            Suit.Diamonds => "♦",
+            Suit.Clubs => "♣",
+            _ => "?"
+        };
+
+        return $"{RankName}{suitSymbol}";
     }
 }

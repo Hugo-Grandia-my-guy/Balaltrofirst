@@ -1,210 +1,116 @@
-﻿
+
 using ConsoleApp1.models;
-using ConsoleApp1.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace ConsoleApp1;
-
 class Game
 {
     private readonly Deck deck = new();
     private readonly PokerHandEvaluator evaluator = new();
     private readonly List<Card> hand = new();
 
-    private readonly Round round;
-    private readonly RoundViewModel viewModel;
+    private int score = 0;
+    private int handsLeft = 5;
+    private int discardsLeft = 3;
 
     private const int HandSize = 8;
+    private const int TargetScore = 300;
     private const int MaxCardsPlayed = 5;
-
-    private readonly List<Card> usedCards = new();
-
-    public Game()
-    {
-        round = new Round(deck);
-        viewModel = new RoundViewModel(round);
-    }
 
     public void Start()
     {
-        int roundNumber = 1;
+        DrawCards(HandSize);
 
-        while (true)
+        Console.WriteLine("=== MINI BALATRO ===");
+        Console.WriteLine($"Scoredoel: {TargetScore}");
+
+        while (score < TargetScore && handsLeft > 0)
         {
-            hand.Clear();
-            DrawCards(HandSize);
+            ShowStatus();
+            ShowHand();
 
-            Console.WriteLine($"=== MINI BALATRO - RONDE {roundNumber} ===");
-            Console.WriteLine($"Scoredoel: {Round.TargetScore}");
+            Console.WriteLine();
+            Console.WriteLine("P = spelen, W = weggooien, Q = stoppen");
+            Console.Write("> ");
 
-            // De huidige ronde spelen
-            while (round.Score < Round.TargetScore && round.HandsLeft > 0)
+            string choice = (Console.ReadLine() ?? "")
+                .Trim().ToUpperInvariant();
+
+            if (choice == "Q")
+                break;
+
+            if (choice != "P" && choice != "W")
             {
-                viewModel.RetrieveData();
-                viewModel.Render();
-                ShowHand();
-
-                Console.WriteLine();
-                Console.WriteLine("P = spelen, W = weggooien, Q = stoppen");
-                Console.Write("> ");
-
-                string choice = (Console.ReadLine() ?? "")
-                    .Trim()
-                    .ToUpperInvariant();
-
-                if (choice == "Q")
-                    break;
-
-                if (choice != "P" && choice != "W")
-                {
-                    Console.WriteLine("Ongeldige keuze.");
-                    Console.ReadLine();
-                    continue;
-                }
-
-                List<int> selected = ReadSelection();
-
-                if (selected.Count == 0)
-                    continue;
-
-                // KAARTEN WEGGOOIEN
-                if (choice == "W")
-                {
-                    if (round.DiscardsLeft <= 0)
-                    {
-                        Console.WriteLine("Geen discards meer!");
-                        Console.ReadLine();
-                        continue;
-                    }
-
-                    List<Card> discarded = selected
-                        .Select(i => hand[i])
-                        .ToList();
-
-                    // Bewaar weggegooide kaarten
-                    usedCards.AddRange(discarded);
-
-                    RemoveSelectedCards(selected);
-                    DrawCards(selected.Count);
-
-                    round.DiscardsLeft--;
-
-                    viewModel.RetrieveData();
-
-                    Console.WriteLine("Kaarten vervangen.");
-                    Console.ReadLine();
-
-                    continue;
-                }
-
-                // KAARTEN SPELEN
-                List<Card> played = selected
-                    .Select(i => hand[i])
-                    .ToList();
-
-                // Bewaar gespeelde kaarten
-                usedCards.AddRange(played);
-
-                var result = evaluator.Evaluate(played);
-
-                int bonusMult = played
-                    .OfType<MultCard>()
-                    .Sum(c => c.BonusMult);
-
-                int glassMult = played
-                    .OfType<Glass>()
-                    .Aggregate(1, (current, card) => current * card.Times);
-
-                int cardChips = played.Sum(c => c.Chips);
-                int chips = result.BaseChips + cardChips;
-
-                int totalMult = (result.Mult + bonusMult) * glassMult;
-
-                int points = chips * totalMult;
-
-                round.Score += points;
-                round.HandsLeft--;
-
-                viewModel.RetrieveData();
-
-                Console.WriteLine();
-                Console.WriteLine($"Basis Mult: x{result.Mult}");
-                Console.WriteLine($"Bonus Mult: +{bonusMult}");
-                Console.WriteLine($"Totale Mult: x{totalMult}");
-                Console.WriteLine($"Punten verdiend: {points}");
-                Console.WriteLine($"Score: {round.Score}/{Round.TargetScore}");
-
-                RemoveSelectedCards(selected);
-                DrawCards(selected.Count);
-
-                Console.WriteLine();
-                Console.WriteLine("Druk op Enter om door te gaan.");
-                Console.ReadLine();
-            }
-
-            // CONTROLEREN OF DE RONDE ECHT AFGELOPEN IS
-            bool roundFinished =
-                round.Score >= Round.TargetScore ||
-                round.HandsLeft <= 0;
-
-            if (roundFinished)
-            {
-                // Verwijder gebruikte kaarten definitief
-                deck.EndRound(usedCards);
-                usedCards.Clear();
-            }
-
-            // CONTROLEREN OF JE GEWONNEN HEBT
-            if (round.Score >= Round.TargetScore)
-            {
-                Console.Clear();
-
-                Console.WriteLine("======================");
-                Console.WriteLine("     RONDE GEWONNEN!");
-                Console.WriteLine("======================");
-                Console.WriteLine($"Score: {round.Score}/{Round.TargetScore}");
-                Console.WriteLine();
-                Console.WriteLine("De volgende ronde begint!");
-                Console.WriteLine("Druk op Enter...");
-                Console.ReadLine();
-
-                // Nieuwe ronde starten
-                round.StartNewRound();
-
-                viewModel.RetrieveData();
-
-                // Oude hand leegmaken
-                hand.Clear();
-
-                // Nieuwe kaarten trekken uit hetzelfde deck
-                DrawCards(HandSize);
-
-                roundNumber++;
-
+                Console.WriteLine("Ongeldige keuze.");
                 continue;
             }
 
-            // JE HEBT VERLOREN OF BENT GESTOPT
-            Console.Clear();
+            List<int> selected = ReadSelection();
 
-            if (round.HandsLeft <= 0)
+            if (selected.Count == 0)
+                continue;
+
+            if (choice == "W")
             {
-                Console.WriteLine("GAME OVER!");
-            }
-            else
-            {
-                Console.WriteLine("Spel gestopt.");
+                if (discardsLeft <= 0)
+                {
+                    Console.WriteLine("Geen discards meer!");
+                    continue;
+                }
+
+                RemoveSelectedCards(selected);
+                DrawCards(selected.Count);
+                discardsLeft--;
+
+                Console.WriteLine("Kaarten vervangen.");
+                continue;
             }
 
-            Console.WriteLine($"Eindscore: {round.Score}/{Round.TargetScore}");
+            List<Card> played = selected
+                .Select(i => hand[i])
+                .ToList();
+
+            var result = evaluator.Evaluate(played);
+            int bonusMult = played
+                .OfType<MultCard>()
+                .Sum(c => c.BonusMult);
+
+            int glassMult = played
+                .OfType<Glass>()
+                .Aggregate(1, (current, card) => current * card.Times);
+
+            int cardChips = played.Sum(c => c.Chips);
+            int chips = result.BaseChips + cardChips;
+
+            int totalMult = (result.Mult + bonusMult) * glassMult;
+
+            int points = chips * totalMult;
+
+            score += points;
+            handsLeft--;
+
             Console.WriteLine();
-            Console.WriteLine("Druk op Enter om af te sluiten.");
-            Console.ReadLine();
+            Console.WriteLine($"Basis Mult: x{result.Mult}");
+            Console.WriteLine($"Bonus Mult: +{bonusMult}");
+            Console.WriteLine($"Totale Mult: x{totalMult}");
+            Console.WriteLine($"Punten verdiend: {points}");
 
-            break;
+            RemoveSelectedCards(selected);
+            DrawCards(selected.Count);
+
+            Console.WriteLine("Druk op Enter om door te gaan.");
+            Console.ReadLine();
         }
+
+        Console.WriteLine();
+
+        if (score >= TargetScore)
+            Console.WriteLine("GEWONNEN!");
+        else if (handsLeft == 0)
+            Console.WriteLine("GAME OVER!");
+        else
+            Console.WriteLine("Spel gestopt.");
+
+        Console.WriteLine($"Eindscore: {score}/{TargetScore}");
     }
 
     private void DrawCards(int amount)
@@ -219,7 +125,18 @@ class Game
             hand.Add(card);
         }
     }
-    #region showhand_and_color
+
+    private void ShowStatus()
+    {
+        Console.WriteLine();
+        Console.WriteLine("------------------------------");
+        Console.WriteLine($"Score: {score}/{TargetScore}");
+        Console.WriteLine($"Handen over: {handsLeft}");
+        Console.WriteLine($"Discards over: {discardsLeft}");
+        Console.WriteLine($"Kaarten in deck: {deck.Count}");
+        Console.WriteLine("------------------------------");
+    }
+
     private void ShowHand()
     {
         Console.WriteLine();
@@ -254,10 +171,6 @@ class Game
 
         Console.ResetColor();
     }
-    #endregion
-
-
-    #region CardVisualization
     private string[] RenderCard(Card card, int number)
     {
         string suit = card.Suit switch
@@ -340,7 +253,7 @@ class Game
 
         if (selected.Count == 0 || selected.Count > MaxCardsPlayed)
         {
-            Console.WriteLine($"Kies minimaal 1 en maximaal {MaxCardsPlayed} kaarten.");
+            Console.WriteLine("Kies minimaal 1 en maximaal 5 kaarten.");
             return new List<int>();
         }
 
