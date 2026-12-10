@@ -3,7 +3,7 @@
     public StraightFlush()
     {
         HandName = "Straight Flush";
-        BaseChips = 80;
+       
         Mult = 8;
     }
 

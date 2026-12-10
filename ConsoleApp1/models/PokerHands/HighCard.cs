@@ -3,7 +3,7 @@
     public HighCard()
     {
         HandName = "High Card";
-        BaseChips = 5;
+       
         Mult = 1;
     }
 

@@ -3,7 +3,6 @@
     public Flush()
     {
         HandName = "Flush";
-        BaseChips = 35;
         Mult = 4;
     }
 

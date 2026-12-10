@@ -3,7 +3,7 @@
     public TwoPair()
     {
         HandName = "Two Pair";
-        BaseChips = 20;
+        
         Mult = 2;
     }
 

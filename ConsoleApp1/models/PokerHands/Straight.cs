@@ -3,7 +3,7 @@
     public Straight()
     {
         HandName = "Straight";
-        BaseChips = 30;
+       
         Mult = 4;
     }
 

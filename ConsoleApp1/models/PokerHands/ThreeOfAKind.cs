@@ -3,7 +3,7 @@
     public ThreeOfAKind()
     {
         HandName = "Three of a Kind";
-        BaseChips = 30;
+       
         Mult = 3;
     }
 

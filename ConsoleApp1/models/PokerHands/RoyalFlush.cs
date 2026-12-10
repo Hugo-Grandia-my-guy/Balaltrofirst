@@ -3,7 +3,7 @@
     public RoyalFlush()
     {
         HandName = "Royal Flush";
-        BaseChips = 100;
+        
         Mult = 8;
     }
 

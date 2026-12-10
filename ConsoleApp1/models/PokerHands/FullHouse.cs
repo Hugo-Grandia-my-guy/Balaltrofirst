@@ -3,7 +3,7 @@
     public FullHouse()
     {
         HandName = "Full House";
-        BaseChips = 40;
+       
         Mult = 4;
     }
 
