@@ -1,4 +1,6 @@
-﻿public class Card
+﻿using ConsoleApp1.models;
+
+public class Card : ICard
 {
     public Value Value { get; set; }
     public Suit Suit { get; set; }
@@ -25,10 +27,5 @@
                 _ => ((int)Value).ToString()
             };
         }
-    }
-
-    public override string ToString()
-    {
-        return $"{RankName} of {Suit}";
     }
 }

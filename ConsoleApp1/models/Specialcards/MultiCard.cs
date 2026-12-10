@@ -1,10 +1,11 @@
-﻿public class MultCard : Card
+﻿public class MultiCard : Card
 {
     public int BonusMult { get; set; }
 
-    public MultCard(Value value, Suit suit, int bonusMult)
+    public MultiCard(Value value, Suit suit, int bonusMult)
         : base(value, suit)
     {
         BonusMult = bonusMult;
     }
 }
+

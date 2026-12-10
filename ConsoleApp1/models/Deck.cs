@@ -1,18 +1,22 @@
 ﻿
+using ConsoleApp1.models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 public class Deck
 {
-    private List<Card> cards = new();
-    private List<Card> drawnCards = new();
-    private Random random = new();
+    private readonly List<Card> cards = new();
+    private readonly List<Card> drawnCards = new();
+    private readonly Random random = new();
+   
+    private CardFactory factory;
 
     public int Count => cards.Count - drawnCards.Count;
 
-    public Deck()
+    public Deck(CardFactory factory)
     {
+        factory = new CardFactory();
         CreateDeck();
         Shuffle();
     }
@@ -25,22 +29,7 @@ public class Deck
         {
             foreach (Value value in Enum.GetValues(typeof(Value)))
             {
-                if (value == Value.Seven)
-                {
-                    cards.Add(new BonusCard(value, suit));
-                }
-                else if (value == Value.Two)
-                {
-                    cards.Add(new MultCard(value, suit, 2));
-                }
-                else if (value == Value.Four && suit == Suit.Spades)
-                {
-                    cards.Add(new Glass(value, suit, 2));
-                }
-                else
-                {
-                    cards.Add(new Card(value, suit));
-                }
+                cards.Add(factory.Create(value, suit));
             }
         }
     }
