@@ -18,3 +18,4 @@ public static class SuitHelper
         return normalCards.All(c => c.Suit == requiredSuit);
     }
 }
+// Helper zorgt er voor dat flush hand correct wordt herkend, ook als er wildcards in de hand zitten.

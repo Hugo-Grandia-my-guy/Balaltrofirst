@@ -13,7 +13,7 @@ public class Deck
     private readonly CardFactory factory;
 
     public int Count => cards.Count - drawnCards.Count;
-
+    // Constructor that accepts a CardFactory instance
     public Deck(CardFactory factory)
     {
         this.factory = factory;
@@ -24,7 +24,7 @@ public class Deck
     public Deck() : this(new CardFactory())
     {
     }
-
+    // Create a standard 52-card deck
     private void CreateDeck()
     {
         cards.Clear();
@@ -37,7 +37,7 @@ public class Deck
             }
         }
     }
-
+    // Shuffle the deck using the Fisher-Yates algorithm
     public void Shuffle()
     {
         for (int i = cards.Count - 1; i > 0; i--)
@@ -49,7 +49,7 @@ public class Deck
             cards[j] = temp;
         }
     }
-
+    // Draw a card from the deck
     public Card? Draw()
     {
         Card? card = cards.FirstOrDefault(
@@ -76,7 +76,7 @@ public class Deck
         drawnCards.Clear();
         CreateDeck();
         Shuffle();
-    }
+    } //zorgt ervoor dat het deck weer op 52 kaarten staat na een ronde
     public void ReturnToDeck(Card card)
     {
         if (drawnCards.Contains(card))

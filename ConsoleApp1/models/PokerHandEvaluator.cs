@@ -10,7 +10,7 @@ public class HandResult
     public int Mult { get; set; }
 }
 
-public class PokerHandEvaluator
+public class PokerHandEvaluator  
 {
     private readonly List<PokerHand> pokerHands = new()
 {
@@ -25,7 +25,7 @@ public class PokerHandEvaluator
     new Pair(),
     new HighCard()
 };
-
+    
     public HandResult Evaluate(List<Card> cards)
     {
         foreach (PokerHand hand in pokerHands)
@@ -37,10 +37,11 @@ public class PokerHandEvaluator
                     HandName = hand.HandName,
                     BaseChips = hand.BaseChips,
                     Mult = hand.Mult
+                    // Return the result for the first matching hand
                 };
             }
         }
-
+        
         return new HandResult
         {
             HandName = "High Card",

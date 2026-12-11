@@ -25,4 +25,4 @@ public class Round
 
         deck.ResetDeck();
     }
-}
+} 
