@@ -1,73 +1,71 @@
-Working in Visual studio Code
+Game Rules – Poker Challenge
+1. Game Objective
+The objective of the game is to reach a target score of 300 points by playing different poker hands and maximizing your score through chips and multipliers.
 
-Scoringregels
-Je speelt pokerhanden om de doelscore van 300 punten te behalen.
+2. Round Rules
+Each round has the following limitations:
+Rule	Amount
+Starting hand size	8 cards
+Maximum cards per play	5 cards
+Plays per round	5
+Discards per round	3
+Target score	300 points
+Players must manage their cards carefully to achieve the target score within the available plays and discards.
 
-Basis chips
-Multiplier
-De score word berekent door
-Punten = ((basis chips + kaartchips) + multiplier) * glass multiplier
+3. Scoring System
+Your final score is calculated using the following formula:
+\[
+\text{Score} = (\text{Base Chips} + \text{Card Chips} + \text{Multiplier}) \times \text{Glass Multiplier}
+\]
 
-Je krijgt 8 kaarten in je hand.
-
-Je mag maximaal 5 kaarten tegelijk spelen.
-
-Je hebt 5 speelbeurten per ronde.
-
-Je kunt 3 keer kaarten weggooien per ronde.
-
-Pokerhand:
-Straight Flush: 5 cards in a row (consecutive ranks) with all cards sharing the same suits
+- Base Chips: The base score awarded for the poker hand.
+- Card Chips: Additional points awarded by the individual cards played.
+- Multiplier: The multiplier assigned to the poker hand.
+- Glass Multiplier: An additional multiplier applied to the final score.
+  
 
 
-80
+4. Poker Hands & Scoring
+The following poker hands determine your base chips and multiplier.
+Poker Hand	Description	Base Chips	Multiplier
+Straight Flush	Five consecutive cards of the same suit.	80	×8
+Four of a Kind	Four cards of the same rank.	60	×7
+Full House	Three cards of the same rank and a pair.	40	×4
+Flush	Five cards of the same suit.	35	×4
+Straight	Five consecutive cards of different or mixed suits.	30	×4
+Three of a Kind	Three cards of the same rank.	30	×3
+Two Pair	Two different pairs.	20	×2
+Pair	Two cards of the same rank.	10	×2
+High Card	The highest-ranking card when no other poker hand applies.	5	×1
 
-x8
+5. Poker Hand Evaluation
+The game evaluates the cards played and determines the highest-ranking valid poker hand.
 
-Four of a Kind : 4 cards with the same rank and there is 1 unscoring card
+Poker hands are evaluated according to the following priority:
+1. Straight Flush
+2. Four of a Kind
+3. Full House
+4. Flush
+5. Straight
+6. Three of a Kind
+7. Two Pair
+8. Pair
+9. High Card
+Only the highest-ranking applicable poker hand is used for scoring.
 
-60
 
-x7
 
-Full House : A three of a kind and a pair
+6. Example of Score Calculation
+Suppose a player plays a Full House with the following values:
+Component	Value
+Base Chips	40
+Card Chips	25
+Multiplier	×4
+Glass Multiplier	×1.5
+Calculation:
+\[
+(40+25)\times4\times1.5=390
+\]
 
-40
-
-x4
-
-Flush : 5 cards that share the same suit
-
-35
-
-x4
-
-Straight : 5 cards in a row (consecutive ranks))
-
-30
-
-x4
-
-Three of a Kind : 3 cards share the same rank and 2 unscoring cards
-
-30
-
-x3
-
-Two Pair : 2 cards share the same rank two times and 1 unscoring cards
-
-20
-
-x2
-
-Pair : 2 cards that share the same rank and 3 unscoring cards
-
-10
-
-x2
-
-High Card: only 1 card scores and the other don't apply
-
-5
-
-x1
+Final Score: 390 points
+The player successfully exceeds the target score of 300 points.
