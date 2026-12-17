@@ -2,82 +2,172 @@
 {
     partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
-            label1 = new Label();
-            listBox1 = new ListBox();
+            titleLabel = new Label();
+            scoreLabel = new Label();
+            handsLabel = new Label();
+            discardsLabel = new Label();
+            deckLabel = new Label();
+            handPanel = new FlowLayoutPanel();
+            playButton = new Button();
+            discardButton = new Button();
+            newRoundButton = new Button();
+            messageLabel = new Label();
+            btnQuit = new Button();
             SuspendLayout();
             // 
-            // button1
+            // titleLabel
             // 
-            button1.Location = new Point(297, 284);
-            button1.Name = "button1";
-            button1.Size = new Size(180, 68);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            titleLabel.AutoSize = true;
+            titleLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            titleLabel.Location = new Point(28, 20);
+            titleLabel.Name = "titleLabel";
+            titleLabel.Size = new Size(235, 41);
+            titleLabel.TabIndex = 0;
+            titleLabel.Text = "MINI BALATRO";
             // 
-            // label1
+            // scoreLabel
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(276, 105);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 20);
-            label1.TabIndex = 1;
-            label1.Text = "label1";
+            scoreLabel.AutoSize = true;
+            scoreLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            scoreLabel.Location = new Point(30, 82);
+            scoreLabel.Name = "scoreLabel";
+            scoreLabel.Size = new Size(132, 28);
+            scoreLabel.TabIndex = 1;
+            scoreLabel.Text = "Score: 0/300";
             // 
-            // listBox1
+            // handsLabel
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(587, 122);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(150, 104);
-            listBox1.TabIndex = 2;
+            handsLabel.AutoSize = true;
+            handsLabel.Location = new Point(30, 120);
+            handsLabel.Name = "handsLabel";
+            handsLabel.Size = new Size(76, 20);
+            handsLabel.TabIndex = 2;
+            handsLabel.Text = "Handen: 5";
+            // 
+            // discardsLabel
+            // 
+            discardsLabel.AutoSize = true;
+            discardsLabel.Location = new Point(160, 120);
+            discardsLabel.Name = "discardsLabel";
+            discardsLabel.Size = new Size(101, 20);
+            discardsLabel.TabIndex = 3;
+            discardsLabel.Text = "Weggooien: 3";
+            // 
+            // deckLabel
+            // 
+            deckLabel.AutoSize = true;
+            deckLabel.Location = new Point(310, 120);
+            deckLabel.Name = "deckLabel";
+            deckLabel.Size = new Size(118, 20);
+            deckLabel.TabIndex = 4;
+            deckLabel.Text = "Deck: 52 kaarten";
+            // 
+            // handPanel
+            // 
+            handPanel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            handPanel.AutoScroll = true;
+            handPanel.Location = new Point(30, 165);
+            handPanel.Name = "handPanel";
+            handPanel.Padding = new Padding(5);
+            handPanel.Size = new Size(940, 170);
+            handPanel.TabIndex = 5;
+            handPanel.WrapContents = false;
+            // 
+            // playButton
+            // 
+            playButton.Location = new Point(30, 365);
+            playButton.Name = "playButton";
+            playButton.Size = new Size(180, 45);
+            playButton.TabIndex = 6;
+            playButton.Text = "Speel hand";
+            playButton.UseVisualStyleBackColor = true;
+            playButton.Click += playButton_Click;
+            // 
+            // discardButton
+            // 
+            discardButton.Location = new Point(225, 365);
+            discardButton.Name = "discardButton";
+            discardButton.Size = new Size(180, 45);
+            discardButton.TabIndex = 7;
+            discardButton.Text = "Gooi kaarten weg";
+            discardButton.UseVisualStyleBackColor = true;
+            discardButton.Click += discardButton_Click;
+            // 
+            // newRoundButton
+            // 
+            newRoundButton.Location = new Point(420, 365);
+            newRoundButton.Name = "newRoundButton";
+            newRoundButton.Size = new Size(180, 45);
+            newRoundButton.TabIndex = 8;
+            newRoundButton.Text = "Nieuwe ronde";
+            newRoundButton.Visible = false;
+            newRoundButton.UseVisualStyleBackColor = true;
+            newRoundButton.Click += newRoundButton_Click;
+            // 
+            // messageLabel
+            // 
+            messageLabel.AutoSize = true;
+            messageLabel.Location = new Point(30, 440);
+            messageLabel.Name = "messageLabel";
+            messageLabel.Size = new Size(239, 20);
+            messageLabel.TabIndex = 9;
+            messageLabel.Text = "Selecteer kaarten en kies een actie.";
+            // 
+            // btnQuit
+            // 
+            btnQuit.Location = new Point(650, 365);
+            btnQuit.Name = "btnQuit";
+            btnQuit.Size = new Size(136, 45);
+            btnQuit.TabIndex = 10;
+            btnQuit.Text = "Afsluiten";
+            btnQuit.UseVisualStyleBackColor = true;
+            btnQuit.Click += btnQuit_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(listBox1);
-            Controls.Add(label1);
-            Controls.Add(button1);
+            ClientSize = new Size(1000, 500);
+            Controls.Add(btnQuit);
+            Controls.Add(messageLabel);
+            Controls.Add(newRoundButton);
+            Controls.Add(discardButton);
+            Controls.Add(playButton);
+            Controls.Add(handPanel);
+            Controls.Add(deckLabel);
+            Controls.Add(discardsLabel);
+            Controls.Add(handsLabel);
+            Controls.Add(scoreLabel);
+            Controls.Add(titleLabel);
+            MinimumSize = new Size(800, 500);
             Name = "Form1";
-            Text = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Mini Balatro";
             ResumeLayout(false);
             PerformLayout();
         }
 
-        #endregion
-
-        private Button button1;
-        private Label label1;
-        private ListBox listBox1;
+        private Label titleLabel;
+        private Label scoreLabel;
+        private Label handsLabel;
+        private Label discardsLabel;
+        private Label deckLabel;
+        private FlowLayoutPanel handPanel;
+        private Button playButton;
+        private Button discardButton;
+        private Button newRoundButton;
+        private Label messageLabel;
+        private Button btnQuit;
     }
 }
