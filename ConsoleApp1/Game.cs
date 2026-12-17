@@ -1,10 +1,12 @@
 
 using ConsoleApp1.models;
+using ConsoleApp1.models.Specialcards;
+using ConsoleApp1.ViewModels;
 
 namespace ConsoleApp1;
 class Game
 {
-    private readonly Deck deck = new();
+    private readonly Deck deck;
     private readonly PokerHandEvaluator evaluator = new();
     private readonly List<Card> hand = new();
 
@@ -15,6 +17,18 @@ class Game
     private const int HandSize = 8;
     private const int TargetScore = 300;
     private const int MaxCardsPlayed = 5;
+
+    private readonly List<Card> usedCards = new();
+
+    public Game()
+    {
+        CardFactory factory = new CardFactory();
+
+        deck = new Deck(factory);
+
+        round = new Round(deck);
+        viewModel = new RoundViewModel(round);
+    }
 
     public void Start()
     {
@@ -53,9 +67,69 @@ class Game
             {
                 if (discardsLeft <= 0)
                 {
-                    Console.WriteLine("Geen discards meer!");
+                    if (round.DiscardsLeft <= 0)
+                    {
+                        Console.WriteLine("Geen discards meer!");
+                        Console.ReadLine();
+                        continue;
+                    }
+
+                    List<Card> discarded = selected
+                        .Select(i => hand[i])
+                        .ToList();
+
+                    // Bewaar weggegooide kaarten
+                  
+
+                    RemoveSelectedCards(selected);
+                    DrawCards(selected.Count);
+
+                    round.DiscardsLeft--;
+
+                    viewModel.RetrieveData();
+
+                    Console.WriteLine("Kaarten vervangen.");
+                    Console.ReadLine();
+
                     continue;
                 }
+
+                // KAARTEN SPELEN
+                List<Card> played = selected
+                    .Select(i => hand[i])
+                    .ToList();
+
+                // Bewaar gespeelde kaarten
+                
+
+                var result = evaluator.Evaluate(played);
+
+                int bonusMult = played
+                    .OfType<MultiCard>()
+                    .Sum(c => c.BonusMult);
+
+                int glassMult = played
+                    .OfType<Glass>()
+                    .Aggregate(1, (current, card) => current * card.Times);
+
+                int cardChips = played.Sum(c => c.Chips);
+                int chips = result.BaseChips + cardChips;
+
+                int totalMult = (result.Mult + bonusMult) * glassMult;
+
+                int points = chips * totalMult;
+
+                round.Score += points;
+                round.HandsLeft--;
+
+                viewModel.RetrieveData();
+
+                Console.WriteLine();
+                Console.WriteLine($"Basis Mult: x{result.Mult}");
+                Console.WriteLine($"Bonus Mult: +{bonusMult}");
+                Console.WriteLine($"Totale Mult: x{totalMult}");
+                Console.WriteLine($"Punten verdiend: {points}");
+                Console.WriteLine($"Score: {round.Score}/{Round.TargetScore}");
 
                 RemoveSelectedCards(selected);
                 DrawCards(selected.Count);
@@ -74,9 +148,11 @@ class Game
                 .OfType<MultCard>()
                 .Sum(c => c.BonusMult);
 
-            int glassMult = played
-                .OfType<Glass>()
-                .Aggregate(1, (current, card) => current * card.Times);
+           
+            // CONTROLEREN OF JE GEWONNEN HEBT
+            if (round.Score >= Round.TargetScore)
+            {
+                Console.Clear();
 
             int cardChips = played.Sum(c => c.Chips);
             int chips = result.BaseChips + cardChips;
@@ -85,17 +161,7 @@ class Game
 
             int points = chips * totalMult;
 
-            score += points;
-            handsLeft--;
-
-            Console.WriteLine();
-            Console.WriteLine($"Basis Mult: x{result.Mult}");
-            Console.WriteLine($"Bonus Mult: +{bonusMult}");
-            Console.WriteLine($"Totale Mult: x{totalMult}");
-            Console.WriteLine($"Punten verdiend: {points}");
-
-            RemoveSelectedCards(selected);
-            DrawCards(selected.Count);
+                roundNumber++;
 
             Console.WriteLine("Druk op Enter om door te gaan.");
             Console.ReadLine();
@@ -185,8 +251,9 @@ class Game
         string special = card switch
         {
             BonusCard => "BONUS +10",
-            MultCard m => $"MULT +{m.BonusMult}",
+            MultiCard m => $"MULT +{m.BonusMult}",
             Glass g => $"GLASS x{g.Times}",
+            WildCard => "WILD",
             _ => ""
         };
 

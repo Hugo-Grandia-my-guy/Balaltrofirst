@@ -1,11 +1,9 @@
-﻿namespace ConsoleApp1.models;
-
-public class MultCard : Card
+public class MultiCard : Card
 {
     public int BonusMult { get; }
 
-    public MultCard(Value rank, Suit suit, int bonusMult = 4)
-        : base(rank, suit)
+    public MultiCard(Value value, Suit suit, int bonusMult)
+        : base(value, suit)
     {
         BonusMult = bonusMult;
     }
@@ -15,3 +13,4 @@ public class MultCard : Card
         return $"{base.ToString()} [MULT +{BonusMult}]";
     }
 }
+

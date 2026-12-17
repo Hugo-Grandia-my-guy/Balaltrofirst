@@ -1,15 +1,21 @@
-﻿public class Flush : PokerHand
+﻿using ConsoleApp1.models;
+using System.Collections.Generic;
+using System.Linq;
+
+public class Flush : PokerHand
 {
     public Flush()
     {
         HandName = "Flush";
+        BaseChips = 15;
         Mult = 4;
     }
 
-    public override bool IsMatch(List<Card> cards)
+    public override bool MatchSuit(List<Card> cards)
     {
-        return cards
-            .GroupBy(c => c.Suit)
-            .Any(g => g.Count() == cards.Count);
+        if (cards == null || cards.Count != 5)
+            return false;
+
+        return cards.Any(c => cards.All(card => card.MatchSuit(c.Suit)));
     }
 }

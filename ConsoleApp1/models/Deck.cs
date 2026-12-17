@@ -1,24 +1,30 @@
-﻿namespace ConsoleApp1.models;
+namespace ConsoleApp1.models;
 
-using ConsoleApp1;
+using ConsoleApp1.models;
 using System;
 using System.Collections.Generic;
 
 public class Deck
 {
-
     private readonly List<Card> cards = new();
-    private readonly Random rng = new();
+    private readonly List<Card> drawnCards = new();
+    private readonly Random random = new();
 
-    public int Count => cards.Count;
+    private readonly CardFactory factory;
 
-    public Deck()
+    public int Count => cards.Count - drawnCards.Count;
+    // Constructor that accepts a CardFactory instance
+    public Deck(CardFactory factory)
     {
+        this.factory = factory;
         CreateDeck();
         Shuffle();
     }
 
-
+    public Deck() : this(new CardFactory())
+    {
+    }
+    // Create a standard 52-card deck
     private void CreateDeck()
     {
         Suit[] suits =
@@ -33,27 +39,11 @@ public class Deck
         {
             for (int rank = 2; rank <= 14; rank++)
             {
-                Value value = (Value)rank;
-
-                if (value == Value.Seven)
-                {
-                    cards.Add(new BonusCard(value, suit));
-                }
-                else if (value == Value.Two)
-                {
-                    cards.Add(new MultCard(value, suit, 4));
-                }
-                else if (value == Value.Four && suit == Suit.Spades)
-                {
-                    cards.Add(new Glass(value, suit));
-                }
-                else
-                {
-                    cards.Add(new Card(value, suit));
-                }
+                cards.Add(factory.Create(value, suit));
             }
         }
     }
+    // Shuffle the deck using the Fisher-Yates algorithm
     public void Shuffle()
     {
         for (int i = cards.Count - 1; i > 0; i--)
@@ -62,7 +52,7 @@ public class Deck
             (cards[i], cards[j]) = (cards[j], cards[i]);
         }
     }
-
+    // Draw a card from the deck
     public Card? Draw()
     {
         if (cards.Count == 0)
@@ -72,5 +62,28 @@ public class Deck
         cards.RemoveAt(0);
 
         return card;
+    }
+
+    public void EndRound(List<Card> usedCards)
+    {
+        // Maak de getrokken kaarten weer beschikbaar
+        drawnCards.Clear();
+
+        // Schud het deck opnieuw
+        Shuffle();
+    }
+    public void ResetDeck()
+    {
+        drawnCards.Clear();
+        CreateDeck();
+        Shuffle();
+    } //zorgt ervoor dat het deck weer op 52 kaarten staat na een ronde
+    public void ReturnToDeck(Card card)
+    {
+        if (drawnCards.Contains(card))
+        {
+            drawnCards.Remove(card);
+            Shuffle();
+        }
     }
 }

@@ -1,17 +1,31 @@
-﻿public class StraightFlush : PokerHand
+﻿using ConsoleApp1.models;
+using System.Collections.Generic;
+using System.Linq;
+
+public class StraightFlush : PokerHand
 {
     public StraightFlush()
     {
         HandName = "Straight Flush";
-       
+        BaseChips = 75;
         Mult = 8;
     }
 
-    public override bool IsMatch(List<Card> cards)
+    public override bool MatchSuit(List<Card> cards)
     {
-        if (!new Flush().IsMatch(cards))
+        if (cards == null || cards.Count != 5)
             return false;
 
-        return new Straight().IsMatch(cards);
+        var values = cards
+            .Select(c => (int)c.Value)
+            .OrderBy(v => v)
+            .ToList();
+
+        bool isStraight = values
+            .Distinct()
+            .Count() == 5 &&
+            values.Last() - values.First() == 4;
+
+        return isStraight;
     }
 }

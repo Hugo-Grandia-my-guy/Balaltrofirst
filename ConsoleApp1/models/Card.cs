@@ -1,11 +1,18 @@
-﻿namespace ConsoleApp1.models;
+using ConsoleApp1.models;
 
-public class Card
+public class Card : ICard
 {
     public Value Rank { get; }
     public Suit Suit { get; }
 
-    public Card(Value rank, Suit suit)
+    public int Chips { get; set; }
+
+    public virtual bool MatchSuit(Suit Suit)
+    {
+        return this.Suit == Suit;
+    }
+
+    public Card(Value value, Suit suit)
     {
         Rank = rank;
         Suit = suit;
@@ -16,24 +23,16 @@ public class Card
 
     public string RankName => Rank switch
     {
-        Value.Jack => "J",
-        Value.Queen => "Q",
-        Value.King => "K",
-        Value.Ace => "A",
-        _ => ((int)Rank).ToString()
-    };
-
-    public override string ToString()
-    {
-        string suitSymbol = Suit switch
+        get
         {
-            Suit.Spades => "♠",
-            Suit.Hearts => "♥",
-            Suit.Diamonds => "♦",
-            Suit.Clubs => "♣",
-            _ => "?"
-        };
-
-        return $"{RankName}{suitSymbol}";
+            return Value switch
+            {
+                Value.Jack => "J",
+                Value.Queen => "Q",
+                Value.King => "K",
+                Value.Ace => "A",
+                _ => ((int)Value).ToString()
+            };
+        }
     }
 }

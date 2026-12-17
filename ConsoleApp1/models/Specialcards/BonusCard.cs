@@ -1,6 +1,4 @@
-﻿using ConsoleApp1.models;
-
-namespace ConsoleApp1;
+namespace ConsoleApp1.models.Specialcards;
 
 public class BonusCard : Card
 {
