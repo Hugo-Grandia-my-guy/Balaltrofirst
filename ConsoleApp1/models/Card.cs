@@ -7,6 +7,11 @@ public class Card : ICard
 
     public int Chips { get; set; }
 
+    public virtual bool MatchSuit(Suit Suit)
+    {
+        return this.Suit == Suit;
+    }
+
     public Card(Value value, Suit suit)
     {
         Value = value;

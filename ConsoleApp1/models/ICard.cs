@@ -8,6 +8,12 @@ namespace ConsoleApp1.models
     {
         Value Value { get; set; }
         Suit Suit { get; set; }
+
+        public virtual bool MatchSuit(Suit Suit)
+        {
+            return this.Suit == Suit;
+        }
+
         int Chips { get; set; }
 
         string RankName { get; }

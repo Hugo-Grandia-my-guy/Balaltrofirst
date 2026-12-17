@@ -1,5 +1,6 @@
 ﻿using ConsoleApp1.models;
 using System.Collections.Generic;
+using System.Linq;
 
 public class Flush : PokerHand
 {
@@ -10,11 +11,11 @@ public class Flush : PokerHand
         Mult = 4;
     }
 
-    public override bool IsMatch(List<Card> cards)
+    public override bool MatchSuit(List<Card> cards)
     {
         if (cards == null || cards.Count != 5)
             return false;
 
-        return SuitHelper.IsFlush(cards);
+        return cards.Any(c => cards.All(card => card.MatchSuit(c.Suit)));
     }
 }

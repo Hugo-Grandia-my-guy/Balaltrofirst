@@ -30,7 +30,7 @@ public class PokerHandEvaluator
     {
         foreach (PokerHand hand in pokerHands)
         {
-            if (hand.IsMatch(cards))
+            if (hand.MatchSuit(cards))
             {
                 return new HandResult
                 {

@@ -11,7 +11,7 @@ public class RoyalFlush : PokerHand
         Mult = 8;
     }
 
-    public override bool IsMatch(List<Card> cards)
+    public override bool MatchSuit(List<Card> cards)
     {
         if (cards == null || cards.Count != 5)
             return false;
@@ -21,6 +21,6 @@ public class RoyalFlush : PokerHand
             .OrderBy(v => v)
             .SequenceEqual(new[] { 10, 11, 12, 13, 14 });
 
-        return isRoyal && SuitHelper.IsFlush(cards);
+        return isRoyal;
     }
 }

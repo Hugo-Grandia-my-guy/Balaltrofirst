@@ -7,7 +7,7 @@
         Mult = 3;
     }
 
-    public override bool IsMatch(List<Card> cards)
+    public override bool MatchSuit(List<Card> cards)
     {
         if (cards == null || cards.Count != 3)
             return false;
